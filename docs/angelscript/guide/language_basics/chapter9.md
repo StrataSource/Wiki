@@ -43,16 +43,17 @@ enum MyEnum
 
 ## Namespaces
 
-Namespaces act as way of organizing various objects like classes, enums, and constants into their own categories. Namespaces serve have no actual literal value in code. Multiple namespaces can be used inside one another and provide separation from other objects that are named the same. When using objects defined inside namespaces, they must be used with the namespace put in front.
+Namespaces act as way of organizing various objects like classes, enums, and constants into their own categories. Namespaces have no actual value in code but can control when and where various objects that are part of them are used. Multiple namespaces can be used inside one another and provide separation from other objects that are named the same.
 
-`using namespace` is a keyword that can be used on the global and local scope to remove the need to specify scope all the time for objects. Be careful though as the compiler won't know which object to grab for same named objects in the same scope if the prefix is ditched.
+When using objects defined inside namespaces, they must be used with the namespace put in front with two colons (`::`) separating the namespace from the object or other namespace. Using colons with no namespace before it indicates accessing a object defined in the global scope if another object in the current scope has the same name.
+
+`using namespace` is a keyword that can be used on the global and local scope to remove the need to specify scope all the time for objects. Be careful though as the compiler won't know which object to grab for same named objects in the same scope if the prefix is popped.
 
 ```cpp
 namespace util
 {
     CBaseEntity@ CreateEntityByName(const string&in className); // util::CreateEntityByName()
     T@ CreateEntityByNameT<T>(const string&in className); // util::CreateEntityByNameT<>()
-    void TraceLine(const Vector&in start, const Vector&in end, uint mask, CBaseEntity@ ignore, int group, trace_t&out trace); // util::TraceLine()
     ...
 }
 
@@ -70,9 +71,9 @@ namespace n1
         int integer; // Different from n1::integer as it must be accessed by n1::n2::integer.
         void func()
         {
-            // Objects from the outer namespace can be accessed by the inner
+            // Objects from the outer namespace can be accessed by the inner.
             integer = n1::integer;
-            n2::integer = n1::integer; // Same as above.
+            n2::integer = n1::integer; // Same as above just explicitly defining the current namespace.
             // n2::integer == integer
 
             // Objects under the same name in the global scope can be retrieved using double colons with nothing before it.
@@ -82,8 +83,17 @@ namespace n1
 }
 
 
-namespace test1 { void testfunc() {} }
-namespace test2 { namespace test3 { testfunc() {} } }
+namespace test1
+{
+    void testfunc() {}
+}
+namespace test2
+{
+    namespace test3
+    {
+        testfunc() {}
+    }
+}
 
 using namespace test2;
 void func()
@@ -91,7 +101,7 @@ void func()
     // To get objects inside namespaces, it must use the full scope.
     int var = n1::n2::integer;
 
-    test1::testfunc(); // Have to explicitly declare the scope.
+    test1::testfunc(); // Have to explicitly declare.
 
     {
         using namespace test1;
@@ -99,7 +109,7 @@ void func()
     }
     test1::testfunc(); // Leaving the scope drops the popped prefix so it must be specified again.
 
-    test3::testfunc(); // The global space dropped the needed namespace prefix for test2 to access test3's testfunc().
+    test3::testfunc(); // The global space dropped the needed namespace prefix for test2 by still need the namespace to access test3's testfunc().
 }
 
 ```

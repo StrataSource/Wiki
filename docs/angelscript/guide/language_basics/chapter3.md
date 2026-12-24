@@ -9,10 +9,10 @@ weight: 3
 
 In this chapter you will learn about:
 
-- [While, do while loops](#while-do-while)
-- [For loop](#for)
+- [`while`, `do while` Loops](#while-do-while)
+- [For Loop](#for)
 - [Foreach](#foreach)
-- [Continue/Break keywords](#special-keywords)
+- [Continue/Break Keywords](#special-keywords)
 
 > Loops are a way to make the code repeat itself a certain amount of times. The amount of repetitions may vary depending on what is going on in the code.
 

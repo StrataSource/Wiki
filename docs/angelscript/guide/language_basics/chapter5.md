@@ -9,10 +9,10 @@ weight: 5
 
 In this chapter you will learn about:
 
-- [Value types](#value-types---short-introduction)
+- [Value Types](#value-types---short-introduction)
 - [Constructors](#constructors)
-- [Value type initialization](#initializing-a-value-type)
-- [Template value types initialization](#initializing-template-value-types)
+- [Value Type Initialization](#initializing-a-value-type)
+- [Template Value Types Initialization](#initializing-template-value-types)
 
 > Value types are a step above primitive types, basically.
 
@@ -49,7 +49,7 @@ Vector(float x, float y, float z); // Constructs vector from 3 floats, respectiv
 Vector(const Vector&in vec); // So-called copy constructor, constructs copying data from another vector
 ```
 
-### Initializing a value type
+### Initializing a Value Type
 
 Initializing a value type is done by using parenthesis, after the variable name, like so:
 

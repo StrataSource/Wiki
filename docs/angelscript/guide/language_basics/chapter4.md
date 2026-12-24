@@ -9,12 +9,12 @@ weight: 4
 
 In this chapter you will learn about:
 
-- [Declaring functions and calling functions](#syntax)
-- [Calling methods on built-in objects](#calling-methods-on-objects)
-- [Default parameters](#default-parameters)
-- [References and passing variables by reference to functions (`&in`/`&out`)](#references---short-intro)
-- [Returning references and when it can be done](#returning-references)
-- [Function overloads](#function-overloads)
+- [Syntax](#syntax)
+- [Calling Methods on Objects](#calling-methods-on-objects)
+- [Default Parameters](#default-parameters)
+- [References and Passing Variables by Reference to Functions](#references---short-intro)
+- [Returning References](#returning-references)
+- [Function Overloads](#function-overloads)
 
 > Functions are a way to split up the code into re-usable parts.
 
@@ -94,9 +94,9 @@ For a list of available methods per each type, please refer to the [types sectio
 
 ### Recursion
 
-In most, if not all, programming languages, a function can call itself. This function is called a *recursive* function.
+In most, if not all, programming languages, a function can call itself. This function is called a *recursive* function. However, this recursion must end at some point and not block the engines execution or else the engine will forcefully stop the scripts execution. Make sure that any recursion that you do is not performance heavy and can't get stuck.
 
-### Calling template functions
+### Calling Template Functions
 
 Templates are a way of generalizing code for multiple types. To use a template function, you specify the type(s) in the angle brackets, like so:
 
@@ -155,10 +155,7 @@ void myFunc(const int a, const bool y = true) // Default parameters can also be 
 
 ### References - Short Intro
 
-<!-- This needs rephrasing. The metaphor as-is is kind of difficult to understand. -->
-Before we delve into the next subchapter, you need to know what *references* are. In every computer, variables are stored in its memory. You can visualize a computer's memory as a box with labels. Each label describes a space within the box, with room in each space for items. Such items are our variables, and these labels are memory addresses. Using these, the computer knows where to look for these variables when it needs to find them.
-
-References are just the labels we have been comparing to - the address of the variable they correspond to.
+References are lookups for various objects in memory by a address. References do not provide the value of the object themselves, instead providing a way to access the original object and its value via a memory address. References are generally used in a local scope context, generally dropping the reference to the object when the scope pops leaving the original object alone, unless that object is in the same scope.
 
 They are denoted with the **&** symbol. Conceptually:
 
@@ -203,11 +200,7 @@ AngelScript implements more functionality to pass by references, and that includ
 
 #### &in
 
-?????????????????????????? second sentence
-This marks the parameter as an input to the function. This option provides little to no benefit as to just passing by value (copying), as the compiler still has to ensure the object won't get modified outside the function, and the only way to do that is to make a copy.
-
-> [!TIP]
-> **Combining `&in` with `const` can, however, yield more optimized code. `&in` should almost always be used whenever you are using a `const` parameter. This disables the copying mechanism.**
+This marks the parameter as an input by reference to the function. `&in` is effectively useless in standard cases as the system will copy the value so the original isn't modified. However, combining `&in` with `const` can yield more optimized code. `&in` should almost always be used whenever you are using a `const` parameter. This disables the copying mechanism.
 
 > [!WARNING]
 > Primitive types should not be passed with `&in`, as the memory address still has to be copied over, resulting in the same hit on performance (or worse!) as just copying the value itself.
@@ -252,7 +245,7 @@ This option specifies that this parameter will be pass by referenced in both dir
 
 ---
 
-## Returning references
+## Returning References
 
 Functions can also *return* references. This means they can return an address to an object, rather than the object itself. In previous examples, we have discussed functions that return by value, meaning the value of the variable that gets returned gets copied to a temporary location and then gets "transferred" over to the variable outside the function:
 
@@ -271,7 +264,7 @@ Returning references works differently. Here, we return an address - meaning the
 
 Before we go over some examples, there is one more thing to discuss about returning references. Not every variable can get its reference returned. In general, variables that don't exist outside the function will not be able to get returned by reference, because they will get erased once the code gets out of the function.
 
-### 1. References to global variables are allowed.
+### 1. References to Global Variables Are Allowed
 
 Returning references to global variables is allowed, because the variable won't get destroyed outside the function. Example:
 
@@ -287,7 +280,7 @@ int& addToA(int b) {
 addToA(1) = 3; // We add 1 to a, but then we change a to be equal to 3.
 ```
 
-### 2. References to class members and `this` are allowed.
+### 2. References to Class Members and `this` Are Allowed
 
 > [!NOTE]
 > This information will be useful once we get to custom classes and reference types. If you don't know what those are, you can skip this for now.
@@ -308,9 +301,7 @@ class myclass {
 }
 ```
 
-??????????????????????????? does underlining work
-
-### 3. Returning a reference to a __local__ variable is **not** allowed.
+### 3. Returning a Reference to a **Local** Variable is **NOT** Allowed
 
 Returning a reference to a local variable is not allowed. This is because the variable will not exist after the function returns.
 
@@ -321,7 +312,7 @@ int& myFunc() {
 }
 ```
 
-### 4. Returning a reference to a deferred parameter is **not** allowed.
+### 4. Returning a Reference to a Deferred Parameter is **NOT** Allowed
 
 Values passed by reference into a function cannot be returned by reference. This is because AS does additional cleanup after the function returns, hence why there is no guarantee that an object passed by `&in`/`&out` will exist after the function returns.
 

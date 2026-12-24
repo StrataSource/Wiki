@@ -9,17 +9,17 @@ weight: 2
 
 In this chapter you will learn about:
 
-- [Expression statements](#expression-statements)
-- [Comparison operators](#comparison-operators)
-- [Logic operators](#logic-operators)
-- [If/else block](#ifelse-block)
-- [Switch statement](#switch-statement)
+- [Expression Statements](#expression-statements)
+- [Comparison Operators](#comparison-operators)
+- [Logic Operators](#logic-operators)
+- [If/else Block](#ifelse-block)
+- [Switch Statement](#switch-statement)
 - [Variable Scope](#variable-scope)
 
 > Statements, expressions, conditions, and variable scopes are the foundation of every program or script.
 ---
 
-## Basic statements
+## Basic Statements
 
 Your code is like a recipe, and statements are the individual steps.
 

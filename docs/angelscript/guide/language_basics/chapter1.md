@@ -10,10 +10,10 @@ weight: 1
 In this chapter you will learn about:
 
 - [Primitive Types](#primitive-types)
-- [Declaration and assignment of primitive types](#primitive-types)
-- [Auto keyword](#auto-keyword)
-- [Constants and the const keyword](#constants)
-- [Integer size reference table](#integer-size-reference-table)
+- [Declaration and Assignment of Primitive Types](#primitive-types)
+- [Auto Keyword](#auto-keyword)
+- [Constants and The `const` Keyword](#constants)
+- [Integer Size Reference Table](#integer-size-reference-table)
 
 > Unfortunately, in this chapter you won't learn anything really interesting, but this knowledge is crucial to continue further. Data types in general are a very extensive subject, but you don't need to know everything. This chapter is supposed to teach you how to handle primitive types in your script.
 

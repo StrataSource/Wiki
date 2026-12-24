@@ -10,10 +10,10 @@ weight: 7
 In this chapter you will learn about:
 
 - [Classes](#classes)
-- [Methods and *this* keyword](#methods-and-this-keyword)
-- [Constant methods](#constant-methods)
+- [Methods And The *this* keyword](#methods-and-the-this-keyword)
+- [Constant Methods](#constant-methods)
 - [Constructors](#constructors)
-- [Operator overloads](#operator-overloads)
+- [Operator Overloads](#operator-overloads)
 
 > Object oriented programming is the second branch of programming you could say. Here you learn how to manipulate data in a more efficient way, by defining custom data types.
 
@@ -57,7 +57,7 @@ my_object.c = my_object.a == 1;
 
 ---
 
-## Methods and *this* keyword
+## Methods And The *this* Keyword
 
 As mentioned previously, methods are a way to bind specific functions to a class type. Additionally, you can use the `this` keyword inside declared methods, to reference the object the method was called on.
 
@@ -139,12 +139,12 @@ The code from above will behave the exact same way as before. However, there is 
 ```cpp
 // Given code above...
 
-const MyClass@ obj_handl = @obj;
+const MyClass@ obj_handle = @obj;
 
-int l = obj_handl.GetAB(); // l = 45
+int l = obj_handle.GetAB(); // l = 45
 
 /*
-    obj_handl.Mult(10); //ERROR
+    obj_handle.Mult(10); //ERROR
 */
 
 void CoolFunction(MyClass&in val) {
@@ -170,7 +170,7 @@ Constructors have been mentioned previously, but they are a much broader topic t
 > [!NOTE]
 > You cannot call other constructors from constructors. If you wish to share functionality between constructors, bundle it into a method, these can then be called from constructors.
 
-### Default constructor
+### Default Constructor
 
 A default constructor is one that doesn't accept any parameters. It is the simplest of all, and is used to create a blank object.
 
@@ -189,7 +189,7 @@ MyClass obj; // This will use the default constructor
 MyClass obj2(); // This will too
 ```
 
-### Copy constructor
+### Copy Constructor
 
 The copy constructor is used to explicitly state the copying process. Without it, the compiler will use the default constructor, and then try to copy everything using the assign operator. A copy constructor is much more effective and performant though, besides that you can run additional code to ensure that things get properly initialized.
 
@@ -338,21 +338,20 @@ Below is a short compilation of the most important things to know:
 1. Prefixed unary operators should return a modified object (by reference)
 2. Postfixed unary operators should return a copy of the object (make a copy, do modifications, return the copy). Alternatively, to avoid the overhead of copying a value when returning from a function, you can overload these operators based on handles (accept a handle as a parameter and return a handle).
 
-
 ### Comparison operators
 
 1. opEquals operators should return a boolean.
 2. In case of `opEquals` (`==` operator), the expression (`a == b`) is re-written as `a.opEquals(b)` or `b.opEquals(a)` depending on the available methods (best fit is used).
 3. Comparison operators (`>`, `<`, ...) - \[opCmp method] should return an integer. If the argument is larger than us, the return value should be negative, else positive. If objects are equal the return value should be 0. (`a < b => a - b < 0`...)
 
-### Assignment operators
+### Assignment Operators
 
 1. Assignment operators should return by reference, and in almost all cases, should return a reference to us, that is to allow operator chaining (e.g. `a = b = c`).
 2. It depends on the specific use case, however `opAssign (=)` should in most cases, copy the properties of argument object to us.
-3. The compiler will automatically generate an `opAssign` method if no is specified, that copies all properties. If this is not desired, you can explicitly disable this behaviour with `MyClass& opAssign(const MyClass &inout) delete;`.
+3. The compiler will automatically generate an `opAssign` method if no is specified, that copies all properties. If this is not desired, you can explicitly disable this behavior with `MyClass& opAssign(const MyClass &inout) delete;`.
 4. All other assignment operators should only modify the object, not make copies!
 
-### Binary operators
+### Binary Operators
 
 1. All binary operators have two methods that they can be overloaded on: `opX` and `opX_r`. This is because the compiler will try to rewrite the expression `a x b` as `a.opX(b)` or `o.opX_r(b)`, depending on the best fit. This can mean, that even if the class of `a` doesn't implement that operator, you can still perform `a x b` by using the `_r` method. This is especially useful for operations that are not alternating.
 
@@ -362,17 +361,17 @@ Below is a short compilation of the most important things to know:
     1. `MyClass@ opAdd(MyClass@ other) {...}`
     2. `MyClass opAdd(const MyClass&in other) {...}`
 
-### Index operator
+### Index Operator
 
 1. Expression `a[i]` gets rewritten to `a.opIndex(i)`.
 2. Multiple arguments are allowed, e.g. `a[i, j, k]` => `a.opIndex(i, j, k)`
 3. The index operator can also be written as a pair of property accessors, `get_opIndex(...)` and `set_opIndex(...)`. These are called on getting a value and setting a property respectively. `get_opIndex` should generally have a return type of the value you're retrieving, and `set_opIndex` should return void.
 
-### Functor operator
+### Functor Operator
 
 The expression `a(i, j, k, ...)` will get rewritten to `a.opCall(i, j, k, ...)`.
 
-### Type conversion operators
+### Type Conversion Operators
 
 #### Value conversions
 
@@ -385,14 +384,14 @@ The expression `a(i, j, k, ...)` will get rewritten to `a.opCall(i, j, k, ...)`.
 3. `opConv` and `opImplConv` methods get differentiated based on the return type.
 4. The methods above are supposed to be used for value conversions, meaning that they should return a copy of the data with the appropriate type.
 
-#### Reference casts
+#### Reference Casts
 
 1. Reference casts are done on handles!
 2. Casts can be overloaded with the `opCast` or `opImplCast` methods, for explicit and implicit casting.
 3. On explicit casts the compiler will try to use `opCast` first, then `opImplCast`.
 4. Implicit casts only use `opImplCast`.
 
-### Foreach loop operators
+### Foreach Loop Operators
 
 You can override the behaviour of the `foreach` loop by overloading `opForBegin`, `opForEnd`, etc. It's best to look at the official documentation about this:
 
@@ -429,7 +428,7 @@ You can override the behaviour of the `foreach` loop by overloading `opForBegin`
 >
 > If the container only supports a single value, then the operator opForValue can be used, otherwise multiple numbered opForValue# operators must be used.
 
-### Operator overloads - misc
+### Operator Overloads - Misc
 
 The list of function names and their corresponding operators can be found in the [AngelScript documentation](https://www.angelcode.com/angelscript/sdk/docs/manual/doc_script_class_ops.html), where `op` is the operator, and `opfunc` is the method name used.
 

@@ -9,12 +9,12 @@ weight: 6
 
 In this chapter you will learn about:
 
-- [Object handles](#object-handles)
-- [Object handle declaration](#declaration)
-- [Object handle expressions](#expressions)
+- [Object Handles](#object-handles)
+- [Object Handle Declarations](#declaration)
+- [Object Handle Expressions](#expressions)
 - [The Initialization Problem](#the-initialization-problem)
-- [Handle reference counting](#reference-counting)
-- [Object handle usage in functions](#handles-and-functions)
+- [Handle Reference Counting](#reference-counting)
+- [Object Handle Usage in Functions](#handles-and-functions)
 
 > Object handles are like smart pointers from C++, they don't actually hold an object themselves, rather they hold an address in memory (reference) that can be used to locate the object they point to.
 
@@ -101,7 +101,7 @@ This doesn't result in so many calls being made, because that calls the internal
 
 ---
 
-## Reference counting
+## Reference Counting
 
 Object handles are reference counted, meaning that if somewhere in the memory, exists a handle to an object, it is safe to assume that object will **always** be accessible, and **will not** be removed after exiting from the variable scope it was created in. Objects are only removed from memory when all handles to them have been removed first.
 
@@ -154,7 +154,7 @@ void scale(Vector@ v1_handle, const int factor) {
 
 ---
 
-## Constant handles
+## Constant Handles
 
 Handles can be declared as constant, declared read-only, or both. A constant handle is a handle that points to a constant object, but is not constant by itself, which is a bit counter-intuitive. A read-only handle however, is a handle that once initialized, cannot point to a different object.
 
