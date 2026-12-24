@@ -21,7 +21,7 @@ If using `init.as`, special care must be taken to make sure the AngelScript syst
 
 The AngelScript system supports two macros, `SERVER` and `CLIENT` each respectively defined when either the Server or Client code is ran. `#if` and `#endif` are used to define the bounds of where these two macros operate. Together with includes, this helps ensure that your AngelScript code can be loaded in both contexts if using a `init.as` file. Then again, `sv_init.as` and `cl_init.as` can be separately used to make sure that the compiler only uses Server or Client contexts. The macros are required if you have a file with shared code that is used between both contexts.
 
-```c++
+```c#
 #if SERVER
 
 [LevelInitPreEntity]

@@ -41,7 +41,7 @@ If you wish to instead of reading, but watch a tutorial on working with AngelScr
 
 ConVars are easy to setup and get working. For making ConVars, it is a single line of code done in the global scope of your script file.
 
-```c++
+```c#
 ConVar the_convar("the_convar", "1", FCVAR_NONE);
 ```
 
@@ -59,7 +59,7 @@ ConVars are able to be made in both Server and Client contexts without any diffe
 
 Once you have created you ConVar, you would want to be able to read the value and change its value. The ConVar class comes with getter and setter functions that can be used to read and write to and from ConVars. Note that even though the initial value of the ConVar is set as a string, it can be set later using more direct values and can be retrieved as various types. You can also see below how `ConVar::Reset()` can be used to reset the ConVar back to its initial value.
 
-```c++
+```c#
 void Func()
 {
     Msgl(the_convar.GetString()); // Prints "1"
@@ -93,7 +93,7 @@ For the former, you could include the script file in your current script file to
 
 `ConVarRef` comes to the rescue as it allows you to reference ConVars without needing access to the original ConVar definition.
 
-```c++
+```c#
 void Func()
 {
     // Engine ConVar
@@ -123,13 +123,13 @@ void Func()
 
 Last part of a ConVar constructor is a optional parameter for a `ChangeCallback` function. What this is a callback function that's called whenever the ConVar changes it's value. This allows for checking set values, previous values and other aspects fo the ConVar to further work with it.
 
-```c++
+```c#
 ConVar(const string&in name, const string&in defValue, EConVarFlag flags, ConVar::ChangeCallback&in changeCallback);
 
 funcdef void ChangeCallback(ConVar&in, const string&in prevStr, float prevVal);
 ```
 
-```c++
+```c#
 void MyConVarCallback(ConVar&in cv, const string&in prevStr, float prevVal)
 {
     Msgl("ConVar previous value, string: {}".format(prevStr));
@@ -161,7 +161,7 @@ Flags can be combined using bitwise OR with other flag enum values, or you can u
 > [NOTE!]
 > Not all flags work on either ConVars or ConCommands a lot of them are designed to be used for just ConVars, like `FCVAR_ARCHIVE`.
 
-```c++
+```c#
 ConVar the_convar_with_more_flags("the_convar_wmfs", "1", FCVAR_HIDDEN | FCVAR_NOTIFY | FCVAR_CHEAT);
 ```
 
@@ -181,7 +181,7 @@ ConCommands behave differently from ConVars in how they are defined. They follow
 
 ConCommands are defined using attribute tags applied to functions that declare which type of ConCommand should be created. For Server side code, they are defined with `ServerCommand` while Client is defined with `ClientCommand`. A required piece for either ConCommand type is having the `const CommandArgs@ args` parameter for the engine to pass the arguments inputted into the console to the ConCommand. Without the parameter, the script will not compile. Look below for more information on [ConCommand arguements](#concommand-arguments).
 
-```c++
+```c#
 #if SERVER
 
 [ServerCommand("sv_my_server_command", "A fun and awesome server command!")]
@@ -220,7 +220,7 @@ The `const CommandArgs@ args` parameter is required on all ConCommand definition
 
 `CommandArgs` is a class object that is passed in that can be accessed to read inputted parameters, know how many arguments were passed, and get the full string that was passed into the console. You can
 
-```c++
+```c#
 class CommandArgs
 {
     int ArgC() const;
